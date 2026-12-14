@@ -12,14 +12,6 @@
 
 {% if include.metadata %}
   <div class="f4 mb-6">
-    {% if user.name %}
-      <div class="{{ metadata_styles }}">
-        {% octicon mark-github height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:GitHub %}
-        <a href="https://github.com/{{ user.login }}" rel="me" {% if site.style == 'dark' %}class="text-white"{% endif %}>
-          @{{ user.login }}
-        </a>
-      </div>
-    {% endif %}
     {% if user.email %}
       <div class="{{ metadata_styles }}">
         {% octicon mail height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:email %}
@@ -28,20 +20,6 @@
         </a>
       </div>
     {% endif %}
-    {% if user.blog %}
-      <div class="{{ metadata_styles }} {% if site.style == 'dark' %}text-white{% endif %}">
-        {% octicon link height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:Location %}
-        <a href="{{ user.blog }}" rel="me" {% if site.style == 'dark' %}class="text-white"{% endif %}>
-          {{ user.blog }}
-        </a>
-      </div>
-    {% endif %}
-    <div class="{{ metadata_styles }} {% if site.style == 'dark' %}text-white{% endif %}">
-      {% octicon link height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} %}
-      <a href="https://profiles.wordpress.org/pfefferle/" rel="me" {% if site.style == 'dark' %}class="text-white"{% endif %}>
-        WordPress.org
-      </a>
-    </div>
     {% if user.location %}
       <div class="{{ metadata_styles }} {% if site.style == 'dark' %}text-white{% endif %}">
         {% octicon location height:20 class:"mr-2 v-align-middle" fill:{{ icon_color }} aria-label:Location %}
@@ -54,15 +32,25 @@
           <div class="{% unless forloop.last == true %}mr-3{% endunless %} mb-3">
             {% assign service_shortname = account[0] %}
             {% assign service = site.data.social_media[service_shortname] %}
-            <a href="{{ service.profile_url_prefix }}{{ account[1] }}" class="tooltipped tooltipped-se" aria-label="{{ service.name }}: {{ account[1] }}">
+            <a href="{{ service.profile_url_prefix }}{{ account[1] }}" rel="me" class="tooltipped tooltipped-se" aria-label="{{ service.name }}: {{ account[1] }}">
               {{ service.icon_svg }}<span class="d-none">{{ service.name }}</span>
             </a>
           </div>
         {% endfor %}
       </div>
     {% endif %}
-    {% if user.hireable %}
-      <span title="Hire me" class="d-inline-block f5 rounded-2 text-white bg-green py-1 px-2">Available for hire</span>
+    {% assign subpages = site.github.public_repositories | where: 'has_pages', true | sort_natural: 'name' %}
+    {% if subpages.size > 0 %}
+      <h2 class="f5 mt-4 mb-2 {% if site.style == 'dark' %}text-white{% endif %}">On {{ site.github.url | remove: 'https://' | remove: 'http://' }}</h2>
+      <ul class="list-style-none f5">
+        {% for repository in subpages %}
+          {% unless site.subpages.exclude contains repository.name %}
+            <li class="mb-1">
+              <a href="{{ site.github.url }}/{{ repository.name }}/" {% if site.style == 'dark' %}class="text-white"{% endif %}>{{ repository.name }}</a>
+            </li>
+          {% endunless %}
+        {% endfor %}
+      </ul>
     {% endif %}
   </div>
 {% endif %}

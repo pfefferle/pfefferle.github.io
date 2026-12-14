@@ -5,16 +5,6 @@ title: Matthias Pfefferle
 
 author: Matthias Pfefferle
 
-twitter:
-  username: pfefferle
-  card: summary
-
-social:
-  name: Matthias Pfefferle
-  links:
-    - https://www.linkedin.com/in/pfefferle
-    - https://github.com/pfefferle
-
 plugins:
   - jekyll-octicons
   - jekyll-github-metadata
@@ -45,13 +35,20 @@ projects:
     projects:
     # - repo-name
 
+subpages:
+  # GitHub Pages repos that are not served under this domain.
+  exclude:
+    - pfefferle.github.io
+    - gestreift.com
+
 social_media:
   # behance: your_username
+  bluesky: pfefferle.org
   # dribbble: your_username
   # facebook: your_username
-  linkedin: pfefferle
+  github: pfefferle
+  mastodon: mastodon.social/@pfefferle
   # medium: @your_username
-  stackoverflow: 1731334
   # telegram: pfefferle
   # twitter: pfefferle
   # youtube: your_username
@@ -59,7 +56,8 @@ social_media:
   # unsplash: your_username
   # vk: your_username
   # keybase: pfefferle
-  website: https://pfefferle.org/
+  wordpress: pfefferle
+  website: https://notiz.blog
 
 topics:
   - name: Microformats

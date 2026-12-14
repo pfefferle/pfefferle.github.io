@@ -21,3 +21,15 @@
     {% endunless %}
   {% endfor %}
 </div>
+
+{% if site.data.org_projects %}
+<h3 class="{% if site.style == 'dark' %}text-white{% endif %}">Automattic &amp; IndieWeb</h3>
+<p class="f4 mb-4 {% if site.style == 'dark' %}text-white{% else %}text-gray{% endif %}">Projects I maintain at Automattic and the IndieWeb community.</p>
+<div class="d-sm-flex flex-wrap gutter-condensed mb-4">
+  {% for repository in site.data.org_projects %}
+    <div class="col-sm-6 col-md-12 col-lg-6 col-xl-4 mb-3">
+      {% include repo-card.html %}
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
