@@ -39,7 +39,7 @@
         {% endfor %}
       </div>
     {% endif %}
-    {% assign subpages = site.github.public_repositories | where: 'has_pages', true | sort_natural: 'name' %}
+    {% assign subpages = site.github.public_repositories | where: 'has_pages', true | where: 'archived', false | sort_natural: 'name' %}
     {% if subpages.size > 0 %}
       <h2 class="f5 mt-4 mb-2 {% if site.style == 'dark' %}text-white{% endif %}">On {{ site.github.url | remove: 'https://' | remove: 'http://' }}</h2>
       <ul class="list-style-none f5">
